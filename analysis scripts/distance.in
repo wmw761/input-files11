@@ -1,0 +1,7 @@
+trajin ../md2.crd
+
+#distance test :205@SD    :265@CA    out 205-265.dat  
+
+dihedral test1 :205@N :205@CA :205@CB 205@CG  out  gf.dat
+  
+

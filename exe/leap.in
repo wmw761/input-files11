@@ -1,0 +1,31 @@
+source leaprc.protein.ff19SB
+source leaprc.water.opc
+source leaprc.gaff
+
+loadamberparams ligand.frcmod
+loadamberparams frcmod.ionslm_iod_opc
+
+p = loadpdb protein.pdb
+l = loadmol2 ligand.mol2
+c = combine { p l }
+
+
+savepdb p pro.pdb
+savepdb l lig.pdb
+savepdb c com.pdb
+saveamberparm p pro.top pro.crd
+saveamberparm l lig.top lig.crd
+saveamberparm c com.top com.crd
+
+solvateoct c   OPCBOX 10.0
+
+charge c
+addions c Cl- 0
+addions c Na+ 0
+
+savepdb c pep.pdb
+saveamberparm c pep.top pep.crd
+
+quit
+#####
+

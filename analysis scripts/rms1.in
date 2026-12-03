@@ -1,0 +1,21 @@
+trajin ../md1.crd 1 100000 10
+reference ../../com.pdb
+#rms first out rms.dat :1-223@CA,C,N time 4
+center :1-312 mass
+image  center familiar
+
+ 
+rms reference mass out pro_rms1.dat :1-312@CA,C,N time 0.1
+#rms reference mass out water-ligand_rms.dat :224 time 4
+ 
+ 
+#atomicfluct out water-rmsf_allatom.dat :1-223@C,CA,N byatom
+#atomicfluct out water-rmsf_allatom_CA.dat :1-223@CA byatom
+#atomicfluct out water-rmsf_residue.dat :1-791@C,CA,N byres
+#atomicfluct out water-rmsf_residue_CA.dat :1-791@CA byres
+ 
+  
+#atomicfluct out water-bfactor_allatom.dat :1-791 byatom bfactor
+#atomicfluct out water-bfactor_allatom_CA.dat :1-223@CA byatom bfactor
+#atomicfluct out water-bfactor_residue.dat :1-791@    C,CA,N byres bfactor
+#atomicfluct out water-bfactor_residue_CA.dat :1-7    91@CA byres bfactor

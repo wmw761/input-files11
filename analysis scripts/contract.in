@@ -1,0 +1,12 @@
+cpptraj ../com.top < contract > rms.out
+#awk 'NR==FNR{a[FNR]=$3}NR>FNR{printf "%10s %10s %10s\n",$1,$2,$3+a[FNR]}' nonnative.resmap.gnu native.resmap.gnu > z.dat
+#cat z.dat | awk '$1>=106&&$1<=174' | awk '$2>=195&&$2<=222||$2>=224&&$2<=225||$2==228||$2==237||$2==241||$2==244||$2==245||$2==248||$2>=251&&$2<=260||$2>=263&&$2<=264||$2==273||$2==276||$2==277||$2>=499&&$2<=507||$2>=525&&$2<=533||$2>=558&&$2<=559||$2>=561&&$2<=566||$2==569' >z-result.dat
+#cat nc.all.res.dat | awk '{printf "%10s %10s %10s %10s %10s %10s %10s\n",$1,$2+$3,$4+$5,$6+$7,$8+$9,$10+$11,$12+$13}' > z.dat
+
+cat cut5.dat | awk '{printf "%10s %10s %10s %10s\n",$1,$2,$3,$2+$3}' > add5.dat
+cat cut6.dat | awk '{printf "%10s %10s %10s %10s\n",$1,$2,$3,$2+$3}' > add6.dat
+cat cut7.dat | awk '{printf "%10s %10s %10s %10s\n",$1,$2,$3,$2+$3}' > add7.dat
+cat cut8.dat | awk '{printf "%10s %10s %10s %10s\n",$1,$2,$3,$2+$3}' > add8.dat
+cat cut9.dat | awk '{printf "%10s %10s %10s %10s\n",$1,$2,$3,$2+$3}' > add9.dat
+cat cut10.dat | awk '{printf "%10s %10s %10s %10s\n",$1,$2,$3,$2+$3}' > add10.dat
+

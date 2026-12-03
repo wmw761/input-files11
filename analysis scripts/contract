@@ -1,0 +1,15 @@
+parm ../com.top
+trajin ../md2/md2.crd 1 100000 10
+reference ../com.pdb
+#nativecontacts :1-311&!@H= :312&!@H= byresidue out cut5.dat distance 5.0
+#nativecontacts :1-311&!@H= :312&!@H= byresidue out cut6.dat distance 6.0
+#nativecontacts :1-311&!@H= :312&!@H= byresidue out cut7.dat distance 7.0
+#nativecontacts :1-311&!@H= :312&!@H= byresidue out cut8.dat distance 8.0
+#nativecontacts :1-311&!@H= :312&!@H= byresidue out cut9.dat distance 9.0
+nativecontacts :205&!@H= :312&!@H= byresidue out cut10.dat distance 10.0
+
+#byresidue out nc.all.res.dat mindist maxdist \
+#distance 5.0 reference map mapout resmap.gnu \
+#contactpdb Loop-NDP.pdb \
+#series seriesout native.dat \
+#resseries sum resseriesout z-test.dat
